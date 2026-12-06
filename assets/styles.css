@@ -531,7 +531,10 @@ a.venue:active { transform: scale(.97); }
 .pub .pub-thumb { grid-column: 4; }
 .pub { grid-template-columns: auto 1fr auto auto; }
 .pub-simple li.has-thumb { grid-template-columns: auto 1fr auto; align-items: start; }
-.pub-simple .pub-thumb { width: 200px; aspect-ratio: 4 / 3; align-self: start; }
+/* Box hugs the figure's own aspect ratio, so wide figures leave no blank space below */
+.pub-simple .pub-thumb { width: 200px; aspect-ratio: auto; align-self: start; }
+.pub-simple .pub-thumb .gallery-item { height: auto; }
+.pub-simple .pub-thumb .gallery-item img { height: auto; }
 
 /* News: thumb sits to the right of each item. First image is the
    representative one; extra images show as a small filmstrip beside it —
