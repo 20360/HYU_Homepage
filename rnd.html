@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R&amp;D Calls — NREL Lab, Prof. Young-Hoon Kim</title>
+  <meta name="description" content="Government R&amp;D funding calls (IRIS, KEIT, KRIT) tracked by NREL Lab, Hanyang University — sorted by deadline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261216b" />
+</head>
+<body id="top">
+  <div class="gold-rule" aria-hidden="true"></div>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="NREL Lab home"><img src="assets/img/nrel-logo.png" alt="NREL logo" class="brand-logo" /></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="highlights.html">Highlights</a>
+        <a href="news.html">News</a>
+        <a href="rnd.html" class="active" aria-current="page">R&amp;D Calls</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="nav-cta" href="https://scholar.google.com/citations?user=Je20irEAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+    </div>
+  </header>
+
+  <header class="pagehead on-navy">
+    <div class="pagehead-inner">
+      <p class="eyebrow">R&amp;D Calls <span class="lang-ko">정부 R&amp;D 과제 공고</span></p>
+      <h1>R&amp;D 공고 보드</h1>
+      <p class="pagehead-sub">Open government R&amp;D funding calls from IRIS, NRF, KEIT and KRIT, sorted by deadline.</p>
+      <p class="pagehead-sub-ko">IRIS · NRF 기획마루 · KEIT · KRIT 공고와 사전공고·공지를 마감 임박순으로 모았습니다. <strong>정확한 내용은 반드시 원문에서 확인하세요.</strong></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section rnd" aria-label="R&amp;D funding calls">
+      <div class="rnd-sync" id="rnd-sync">불러오는 중…</div>
+
+      <div class="rnd-stats">
+        <button class="rnd-stat is-open" type="button" data-quick="open"><b id="st-open">–</b><span>접수중</span></button>
+        <button class="rnd-stat is-soon" type="button" data-quick="soon"><b id="st-soon">–</b><span>7일 내 마감</span></button>
+        <button class="rnd-stat is-pre" type="button" data-quick="pre"><b id="st-pre">–</b><span>접수예정</span></button>
+        <button class="rnd-stat" type="button" data-quick="new"><b id="st-new">–</b><span>최근 7일 신규</span></button>
+      </div>
+
+      <div class="rnd-bar">
+        <div class="rnd-seg" id="rnd-src" role="group" aria-label="출처">
+          <button type="button" data-src="all" aria-pressed="true">전체<span class="n" id="n-all"></span></button>
+          <button type="button" data-src="IRIS">IRIS<span class="n" id="n-IRIS"></span></button>
+          <button type="button" data-src="NRF">NRF<span class="n" id="n-NRF"></span></button>
+          <button type="button" data-src="KEIT">KEIT<span class="n" id="n-KEIT"></span></button>
+          <button type="button" data-src="KRIT">KRIT<span class="n" id="n-KRIT"></span></button>
+        </div>
+        <select id="rnd-status" aria-label="상태">
+          <option value="active">접수중 + 접수예정</option>
+          <option value="all">모든 상태</option>
+          <option value="open">접수중</option>
+          <option value="pre">접수예정</option>
+          <option value="closed">마감</option>
+          <option value="notice">NRF 공지사항</option>
+          <option value="proj">국방 R&amp;D 과제 (KRIT)</option>
+        </select>
+        <select id="rnd-sort" aria-label="정렬">
+          <option value="deadline">마감 임박순</option>
+          <option value="posted">최신 등록순</option>
+        </select>
+        <input type="search" id="rnd-q" placeholder="제목·기관·공고번호 검색" aria-label="검색" />
+      </div>
+
+      <ul class="rnd-list" id="rnd-list">
+        <li class="rnd-empty">
+          <strong>공고 목록은 JavaScript가 켜져 있어야 보입니다</strong>
+          원문 사이트에서 직접 확인할 수 있습니다:
+          <a href="https://www.iris.go.kr" target="_blank" rel="noopener">IRIS ↗</a> ·
+          <a href="https://plan.nrf.re.kr/kor/index.php" target="_blank" rel="noopener">NRF 기획마루 ↗</a> ·
+          <a href="https://srome.keit.re.kr" target="_blank" rel="noopener">KEIT S-ROME ↗</a> ·
+          <a href="https://dtims.krit.re.kr" target="_blank" rel="noopener">KRIT DTiMS ↗</a>
+        </li>
+      </ul>
+      <button class="rnd-more" type="button" id="rnd-more" hidden>더 보기</button>
+      <p class="rnd-note">출처: IRIS(iris.go.kr), NRF 기획마루(plan.nrf.re.kr — 사전공고 의견수렴·공지사항), KEIT S-ROME(srome.keit.re.kr), KRIT DTiMS(dtims.krit.re.kr). NRF 사전공고의 기간은 연구자 의견수렴 기간입니다. 공지사항은 최근 30일분이 기본 목록에 보입니다. KRIT 목록은 공모 공고가 아닌 국방 R&amp;D 과제 목록입니다. 마감 공고는 최근 1년분만 보관합니다. 목록은 위에 표시된 수집 시각 기준의 스냅샷이며, 정확한 내용은 원문에서 확인하세요.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer on-navy">
+    <div class="footer-inner">
+      <div class="foot-col"><p class="foot-brand">NREL Lab</p><p class="foot-sub">Next-generation Renewable Energy &amp; electronics Laboratory · Hanyang University</p></div>
+      <div class="foot-col"><h4>Contact</h4><p>Fusion Tech Center 921, 222 Wangsimni-ro,<br />Seongdong-gu, Seoul 04763, Republic of Korea</p><p>+82-2-2220-2393 · younghoonkim@hanyang.ac.kr</p></div>
+      <div class="foot-col foot-links"><h4>Links</h4><a href="https://sites.google.com/view/yhkimlab" target="_blank" rel="noopener">Lab homepage ↗</a><a href="https://scholar.google.com/citations?user=Je20irEAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></div>
+    </div>
+    <div class="footer-base"><span>© 2026 NREL Lab · Prof. Young-Hoon Kim · Hanyang University</span><span class="footer-note">Showcase site · content from the lab's public homepage &amp; Google Scholar</span></div>
+  </footer>
+  <script src="assets/main.js?v=20260724b" defer></script>
+  <script src="assets/data/rnd-feeds.js" defer></script>
+  <script src="assets/rnd.js?v=20261216b" defer></script>
+</body>
+</html>
